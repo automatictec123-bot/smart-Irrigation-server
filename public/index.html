@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Irrigation</title>
+
+<style>
+body {
+font-family: Arial;
+text-align: center;
+background: #f2f5f3;
+padding: 20px;
+}
+
+h1 {
+margin-bottom: 25px;
+}
+
+.card {
+background: white;
+max-width: 450px;
+margin: 15px auto;
+padding: 20px;
+border-radius: 12px;
+box-shadow: 0 2px 8px #bbb;
+}
+
+button {
+padding: 12px 25px;
+margin: 5px;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+cursor: pointer;
+}
+
+.on {
+background: green;
+color: white;
+}
+
+.off {
+background: red;
+color: white;
+}
+
+#status {
+font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌱 SMART IRRIGATION</h1>
+
+<div class="card">
+<h2>💧 WATER PUMP</h2>
+<button class="on" onclick="control('pump','on')">ON</button>
+<button class="off" onclick="control('pump','off')">OFF</button>
+</div>
+
+<div class="card">
+<h2>ZONE 1</h2>
+<button class="on" onclick="control('zone1','on')">ON</button>
+<button class="off" onclick="control('zone1','off')">OFF</button>
+</div>
+
+<div class="card">
+<h2>ZONE 2</h2>
+<button class="on" onclick="control('zone2','on')">ON</button>
+<button class="off" onclick="control('zone2','off')">OFF</button>
+</div>
+
+<div class="card">
+<h2>ZONE 3</h2>
+<button class="on" onclick="control('zone3','on')">ON</button>
+<button class="off" onclick="control('zone3','off')">OFF</button>
+</div>
+
+<div class="card">
+<h2>ZONE 4</h2>
+<button class="on" onclick="control('zone4','on')">ON</button>
+<button class="off" onclick="control('zone4','off')">OFF</button>
+</div>
+
+<div class="card">
+<h3>Status</h3>
+<p id="status">SYSTEM ONLINE</p>
+</div>
+
+<script>
+
+function control(device, state) {
+
+fetch("/control?device=" + device + "&state=" + state)
+
+.then(response => response.text())
+
+.then(data => {
+document.getElementById("status").innerText = data;
+})
+
+.catch(error => {
+document.getElementById("status").innerText =
+"CONNECTION ERROR";
+});
+}
+
+</script>
+
+</body>
+</html>
