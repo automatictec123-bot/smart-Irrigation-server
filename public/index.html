@@ -8,10 +8,10 @@
 
 <style>
 body {
-font-family: Arial;
+font-family: Arial, sans-serif;
 text-align: center;
 background: #f2f5f3;
-padding: 20px;
+padding: 15px;
 }
 
 h1 {
@@ -46,8 +46,10 @@ background: red;
 color: white;
 }
 
-#status {
+.status {
 font-weight: bold;
+margin-top: 12px;
+font-size: 18px;
 }
 </style>
 </head>
@@ -56,23 +58,94 @@ font-weight: bold;
 
 <h1>🌱 SMART IRRIGATION</h1>
 
+<!-- WATER PUMP -->
 <div class="card">
 <h2>💧 WATER PUMP</h2>
-<button class="on" onclick="control('pump','on')">ON</button>
-<button class="off" onclick="control('pump','off')">OFF</button>
+
+<button class="on" onclick="control('pump','on')">
+ON
+</button>
+
+<button class="off" onclick="control('pump','off')">
+OFF
+</button>
+
+<p id="pumpStatus" class="status">⚪ PUMP OFF</p>
 </div>
 
+
+<!-- ZONE 1 -->
 <div class="card">
 <h2>ZONE 1</h2>
-<button class="on" onclick="control('zone1','on')">ON</button>
-<button class="off" onclick="control('zone1','off')">OFF</button>
+
+<button class="on" onclick="control('zone1','on')">
+ON
+</button>
+
+<button class="off" onclick="control('zone1','off')">
+OFF
+</button>
+
+<p id="zone1Status" class="status">⚪ ZONE 1 OFF</p>
 </div>
 
+
+<!-- ZONE 2 -->
 <div class="card">
 <h2>ZONE 2</h2>
-<button class="on" onclick="control('zone2','on')">ON</button>
-<button class="off" onclick="control('zone2','off')">OFF</button>
+
+<button class="on" onclick="control('zone2','on')">
+ON
+</button>
+
+<button class="off" onclick="control('zone2','off')">
+OFF
+</button>
+
+<p id="zone2Status" class="status">⚪ ZONE 2 OFF</p>
 </div>
+
+
+<!-- ZONE 3 -->
+<div class="card">
+<h2>ZONE 3</h2>
+
+<button class="on" onclick="control('zone3','on')">
+ON
+</button>
+
+<button class="off" onclick="control('zone3','off')">
+OFF
+</button>
+
+<p id="zone3Status" class="status">⚪ ZONE 3 OFF</p>
+</div>
+
+
+<!-- ZONE 4 -->
+<div class="card">
+<h2>ZONE 4</h2>
+
+<button class="on" onclick="control('zone4','on')">
+ON
+</button>
+
+<button class="off" onclick="control('zone4','off')">
+OFF
+</button>
+
+<p id="zone4Status" class="status">⚪ ZONE 4 OFF</p>
+</div>
+
+
+<!-- SYSTEM STATUS -->
+<div class="card">
+<h3>System Status</h3>
+<p id="systemStatus" class="status">🟢 SYSTEM ONLINE</p>
+</div>
+
+
+<script>
 
 function control(device, state) {
 
@@ -82,30 +155,43 @@ fetch("/control?device=" + device + "&state=" + state)
 
 .then(data => {
 
-document.getElementById("status").innerText =
-device.toUpperCase() + " " + state.toUpperCase();
+if (device === "pump") {
+document.getElementById("pumpStatus").innerText =
+state === "on" ? "🟢 PUMP ON" : "🔴 PUMP OFF";
+}
+
+if (device === "zone1") {
+document.getElementById("zone1Status").innerText =
+state === "on" ? "🟢 ZONE 1 ON" : "🔴 ZONE 1 OFF";
+}
+
+if (device === "zone2") {
+document.getElementById("zone2Status").innerText =
+state === "on" ? "🟢 ZONE 2 ON" : "🔴 ZONE 2 OFF";
+}
+
+if (device === "zone3") {
+document.getElementById("zone3Status").innerText =
+state === "on" ? "🟢 ZONE 3 ON" : "🔴 ZONE 3 OFF";
+}
+
+if (device === "zone4") {
+document.getElementById("zone4Status").innerText =
+state === "on" ? "🟢 ZONE 4 ON" : "🔴 ZONE 4 OFF";
+}
 
 })
 
 .catch(error => {
-<div class="card">
-<h2>ZONE 3</h2>
-<button class="on" onclick="control('zone3','on')">ON</button>
-<button class="off" onclick="control('zone3','off')">OFF</button>
-</div>
 
-<div class="card">
-<h2>ZONE 4</h2>
-<button class="on" onclick="control('zone4','on')">ON</button>
-<button class="off" onclick="control('zone4','off')">OFF</button>
-</div>
+document.getElementById("systemStatus").innerText =
+"🔴 CONNECTION ERROR";
 
-<div class="card">
-<h3>Status</h3>
-<p id="status">SYSTEM ONLINE</p>
-</div>
+});
 
+}
 
+</script>
 
 </body>
 </html>
